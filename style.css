@@ -1,0 +1,85 @@
+body {
+    background-color: #fce4ec;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+}
+
+.container {
+    text-align: center;
+}
+
+.envelope-wrapper {
+    background-color: #f06292;
+    height: 200px;
+    width: 300px;
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.envelope {
+    position: relative;
+    width: 300px;
+    height: 200px;
+}
+
+/* The top flap of the envelope */
+.envelope::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    z-index: 2;
+    border-top: 100px solid #ec407a;
+    border-left: 150px solid transparent;
+    border-right: 150px solid transparent;
+    transform-origin: top;
+    transition: transform 0.4s ease;
+}
+
+.letter {
+    position: absolute;
+    bottom: 0;
+    width: 90%;
+    left: 5%;
+    height: 80%;
+    background: white;
+    z-index: 1;
+    transition: transform 0.4s ease;
+    padding: 10px;
+    box-sizing: border-box;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.text {
+    font-size: 14px;
+    color: #333;
+    line-height: 1.4;
+}
+
+/* Open Animation */
+.envelope-wrapper.open .envelope::before {
+    transform: rotateX(180deg);
+    z-index: 0;
+}
+
+.envelope-wrapper.open .letter {
+    transform: translateY(-100px);
+    z-index: 2;
+}
+
+button {
+    padding: 10px 20px;
+    background-color: #d81b60;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+button:hover {
+    background-color: #ad1457;
+}
